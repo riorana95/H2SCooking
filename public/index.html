@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Cooking Planner — Smart Meal Plans Powered by AI</title>
+  <meta name="description" content="Generate personalized daily cooking plans with AI. Get meal suggestions, grocery lists, ingredient substitutions, and budget analysis — all tailored to your preferences." />
+  <meta name="keywords" content="AI cooking planner, meal planner, grocery list, budget cooking, Indian recipes" />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-mesh">
+    <div class="bg-mesh__orb"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="nav__inner">
+      <a href="/" class="nav__brand">
+        <span class="nav__brand-icon">🍳</span>
+        <span>CookAI</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#features" class="nav__link"><span>Features</span></a></li>
+        <li><a href="#how-it-works" class="nav__link"><span>How It Works</span></a></li>
+        <li><a href="/planner" class="btn btn--primary">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="floating-emojis" aria-hidden="true">
+      <span>🍛</span>
+      <span>🥗</span>
+      <span>🍳</span>
+      <span>🥘</span>
+      <span>🍲</span>
+      <span>🌶️</span>
+      <span>🧄</span>
+      <span>🍚</span>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span>✨</span>
+        Powered by Google Gemini AI
+      </div>
+
+      <h1 class="hero__title">
+        Your Personal <span class="gradient-text">AI Chef</span><br />
+        Plans Every Meal
+      </h1>
+
+      <p class="hero__subtitle">
+        Tell us your budget, preferences, and what's in your kitchen. 
+        Our AI generates a complete cooking plan with recipes, grocery lists, 
+        and budget tracking — in seconds.
+      </p>
+
+      <div class="hero__actions">
+        <a href="/planner" class="btn btn--primary btn--lg" id="ctaBtn">
+          🍽️ Plan My Meals
+        </a>
+        <a href="#features" class="btn btn--outline btn--lg">
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__scroll-hint">
+      <span>Scroll to explore</span>
+      <span>↓</span>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Features</span>
+        <h2 class="section-title">Everything You Need to Cook Smart</h2>
+        <p class="section-subtitle">AI-powered tools that make daily cooking effortless and budget-friendly</p>
+      </div>
+
+      <div class="features__grid">
+        <div class="glass-card feature-card reveal">
+          <span class="feature-card__icon">🍽️</span>
+          <h3 class="feature-card__title">Smart Meal Plans</h3>
+          <p class="feature-card__desc">Get personalized breakfast, lunch, and dinner suggestions based on your skill level, time, and dietary needs.</p>
+        </div>
+
+        <div class="glass-card feature-card reveal">
+          <span class="feature-card__icon">🛒</span>
+          <h3 class="feature-card__title">Smart Grocery List</h3>
+          <p class="feature-card__desc">Only shows ingredients you're missing. No duplicates, no waste — just what you need to buy.</p>
+        </div>
+
+        <div class="glass-card feature-card reveal">
+          <span class="feature-card__icon">💰</span>
+          <h3 class="feature-card__title">Budget Tracking</h3>
+          <p class="feature-card__desc">Real-time budget analysis with estimated costs and money-saving tips to keep meals affordable.</p>
+        </div>
+
+        <div class="glass-card feature-card reveal">
+          <span class="feature-card__icon">🔄</span>
+          <h3 class="feature-card__title">Ingredient Swaps</h3>
+          <p class="feature-card__desc">Smart substitutions for unavailable items or dietary restrictions. Never get stuck mid-recipe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title">Three Steps to Your Perfect Meal Day</h2>
+      </div>
+
+      <div class="steps">
+        <div class="glass-card step reveal">
+          <h3 class="step__title">Enter Your Preferences</h3>
+          <p class="step__desc">Set your budget, dietary preference, skill level, cooking time, and list what ingredients you already have.</p>
+        </div>
+
+        <div class="glass-card step reveal">
+          <h3 class="step__title">AI Generates Your Plan</h3>
+          <p class="step__desc">Google Gemini AI crafts a complete meal plan with recipes, costs, and substitutions tailored to you.</p>
+        </div>
+
+        <div class="glass-card step reveal">
+          <h3 class="step__title">Cook & Enjoy</h3>
+          <p class="step__desc">Follow your plan, shop only what you need, stay within budget, and enjoy delicious homemade meals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="features" style="padding-bottom: var(--space-24);">
+    <div class="container" style="text-align: center;">
+      <div class="reveal">
+        <h2 class="section-title" style="margin-bottom: var(--space-4);">Ready to Cook Smarter?</h2>
+        <p class="section-subtitle" style="margin-bottom: var(--space-8);">Start planning your meals with AI in under a minute.</p>
+        <a href="/planner" class="btn btn--primary btn--lg">🍳 Get Started Free</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">
+        Built with <span>♥</span> for Hack2Skills Prompt War Challenge · Powered by <span>Google Gemini AI</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/home.js"></script>
+</body>
+</html>

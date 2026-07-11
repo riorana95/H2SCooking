@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Cooking Planner — Generate Your Meal Plan</title>
+  <meta name="description" content="Enter your preferences and let AI create a personalized cooking plan with meals, grocery list, and budget analysis." />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-mesh">
+    <div class="bg-mesh__orb"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="nav__inner">
+      <a href="/" class="nav__brand">
+        <span class="nav__brand-icon">🍳</span>
+        <span>CookAI</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="/" class="nav__link"><span>Home</span></a></li>
+        <li><a href="/planner" class="btn btn--primary btn--sm">Planner</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="planner-page">
+    <div class="container">
+
+      <!-- Page Header -->
+      <header class="planner-header">
+        <h1 class="planner-header__title">
+          🍽️ <span class="gradient-text">AI Cooking Planner</span>
+        </h1>
+        <p class="planner-header__subtitle">
+          Fill in your details and let AI craft a personalized meal plan for your day
+        </p>
+      </header>
+
+      <!-- Error Banner -->
+      <div class="error-banner" id="errorBanner" role="alert">
+        <div class="error-banner__title">⚠️ <span id="errorTitle">Error</span></div>
+        <div class="error-banner__message" id="errorMessage"></div>
+        <ul class="error-banner__list" id="errorList" style="display: none;"></ul>
+      </div>
+
+      <!-- Input Form -->
+      <form class="planner-form glass-card glass-card--static" id="plannerForm" novalidate>
+        
+        <!-- Budget & People -->
+        <div class="form-section">
+          <h2 class="form-section__title">📊 Budget & Scale</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="budget">
+                Daily Budget (₹) <span class="required">*</span>
+              </label>
+              <input
+                type="number"
+                id="budget"
+                class="form-input"
+                placeholder="e.g., 500"
+                min="50"
+                max="100000"
+                required
+              />
+              <span class="form-hint">Total budget for all three meals</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="people">
+                Number of People <span class="required">*</span>
+              </label>
+              <input
+                type="number"
+                id="people"
+                class="form-input"
+                placeholder="e.g., 4"
+                min="1"
+                max="50"
+                value="2"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="form-section">
+          <h2 class="form-section__title">🥗 Preferences</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">
+                Dietary Preference <span class="required">*</span>
+              </label>
+              <div class="radio-group" id="dietGroup">
+                <div class="radio-option">
+                  <input type="radio" name="diet" id="dietVeg" value="veg" checked />
+                  <label for="dietVeg">🥬 Veg</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" name="diet" id="dietNonVeg" value="non-veg" />
+                  <label for="dietNonVeg">🍗 Non-Veg</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" name="diet" id="dietVegan" value="vegan" />
+                  <label for="dietVegan">🌱 Vegan</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Cooking Skill <span class="required">*</span>
+              </label>
+              <div class="radio-group" id="skillGroup">
+                <div class="radio-option">
+                  <input type="radio" name="skill" id="skillBeginner" value="beginner" checked />
+                  <label for="skillBeginner">👶 Beginner</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" name="skill" id="skillIntermediate" value="intermediate" />
+                  <label for="skillIntermediate">👨‍🍳 Intermediate</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" name="skill" id="skillExpert" value="expert" />
+                  <label for="skillExpert">⭐ Expert</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cooking Details -->
+        <div class="form-section">
+          <h2 class="form-section__title">⏱️ Time & Ingredients</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="cookingTime">
+                Cooking Time per Meal (minutes) <span class="required">*</span>
+              </label>
+              <select id="cookingTime" class="form-select" required>
+                <option value="">Select time...</option>
+                <option value="15">15 min — Quick bites</option>
+                <option value="30" selected>30 min — Standard</option>
+                <option value="45">45 min — Moderate</option>
+                <option value="60">60 min — Elaborate</option>
+                <option value="90">90 min — Gourmet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="allergies">
+                Allergies / Avoid
+              </label>
+              <input
+                type="text"
+                id="allergies"
+                class="form-input"
+                placeholder="e.g., peanuts, shellfish, gluten"
+              />
+              <span class="form-hint">Leave empty if no allergies</span>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label class="form-label" for="ingredients">
+                Ingredients Available at Home <span class="required">*</span>
+              </label>
+              <textarea
+                id="ingredients"
+                class="form-textarea"
+                placeholder="e.g., rice, dal, onion, tomato, garlic, ginger, oil, salt, basic spices..."
+                rows="3"
+                required
+              ></textarea>
+              <span class="form-hint">List the ingredients you already have — the AI will only add what's missing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <div class="generate-btn-wrapper">
+          <button type="submit" class="btn btn--primary btn--lg" id="generateBtn">
+            <span class="btn__spinner"></span>
+            <span class="btn__text">✨ Generate My Cooking Plan</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Skeleton Loading State -->
+      <div class="skeleton" id="skeleton">
+        <div class="skeleton-card">
+          <div class="skeleton-line skeleton-line--title"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line skeleton-line--medium"></div>
+          <div class="skeleton-line skeleton-line--short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-line skeleton-line--title"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line skeleton-line--medium"></div>
+          <div class="skeleton-line skeleton-line--short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-line skeleton-line--title"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line skeleton-line--medium"></div>
+        </div>
+        <p class="skeleton__message">🤖 AI is crafting your personalized cooking plan...</p>
+      </div>
+
+      <!-- Results Section -->
+      <section class="results" id="results" aria-label="Generated cooking plan">
+        <h2 class="results__title">🎉 Your <span>AI Meal Plan</span> is Ready!</h2>
+
+        <!-- Meal Cards -->
+        <div class="meal-cards" id="mealCards">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Grocery + Substitutions + Budget -->
+        <div class="result-cards-grid" id="resultCards">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">
+        Built with <span>♥</span> for Hack2Skills Prompt War Challenge · Powered by <span>Google Gemini AI</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/planner.js"></script>
+</body>
+</html>
